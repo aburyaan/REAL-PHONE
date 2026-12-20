@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#080d16">
+<meta name="description" content="REAL PHONE 3D - هاتف ثلاثي الأبعاد مع واتساب وتيليجرام وAvatar Studio مدمج">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>REAL PHONE 3D — v0.4</title>
+<style>
+:root{color-scheme:dark;--cyan:#62d9ff;--panel:#111d2d;--line:#35506d;--wa:#25d366;--tg:#2aabee;--studio1:#a855f7;--studio2:#ec4899}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 20%,#1c3550,#080d16 68%);color:#eff7ff;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh}
+.app{min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));gap:10px}
+header{text-align:center}
+h1{font-size:19px;letter-spacing:2px;margin:0}
+header p,.hint{font-size:11px;color:#91a9c2;margin:5px 0}
+.stage{flex:1;min-height:450px;width:100%;display:grid;place-items:center;perspective:1200px;touch-action:pan-y}
+.phone-wrap{width:min(78vw,312px);height:min(66vh,600px);min-height:440px;position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 28px 28px #000b)}
+.phone-shell{position:absolute;inset:0;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:43px;padding:5px;backface-visibility:hidden;background:linear-gradient(120deg,#c1c9d1,#303944 18%,#080b10 35%,#7d8996 50%,#111821 72%,#c0c8d0);box-shadow:inset 0 0 0 1px #e4e9f366,0 0 0 1px #000}
+.front{transform:translateZ(5px)}
+.rear{transform:rotateY(180deg) translateZ(5px);background:linear-gradient(130deg,#aeb8c3,#1b2633 28%,#080c12 50%,#76818d 72%,#111821)}
+.bezel{height:100%;border-radius:39px;background:#020409;padding:8px;position:relative;overflow:hidden}
+.screen{height:100%;border-radius:32px;overflow:hidden;position:relative;background:linear-gradient(145deg,#132e51,#08101e 60%,#13223a);padding:17px 13px 12px}
+.island{position:absolute;z-index:12;top:8px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:20px;background:#020307}
+.wallpaper{position:absolute;inset:0;background:radial-gradient(circle at 75% 28%,#5ca8d799,transparent 34%),radial-gradient(circle at 18% 72%,#a855f738,transparent 36%),linear-gradient(150deg,#102b4b,#08111f 55%,#263d5a)}
+.home{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;font-size:10px;padding:0 4px;margin-top:3px;direction:ltr}
+.clock{font-size:40px;font-weight:250;line-height:1;margin:26px 0 3px;text-align:center}
+.date{text-align:center;font-size:11px;color:#d0dfef}
+.widgets{margin:14px 2px 10px;padding:10px 11px;border:1px solid #ffffff25;background:#ffffff13;backdrop-filter:blur(15px);border-radius:17px;font-size:11px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.widgets:hover{background:#ffffff1d}
+.widget-avatar{width:42px;height:42px;border-radius:13px;overflow:hidden;flex:0 0 42px;border:1px solid #ffffff3a;background:#16243a;display:grid;place-items:center}
+.widget-avatar svg{width:100%;height:100%;display:block}
+.widget-text{flex:1;min-width:0}
+.widgetrow{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.widget-sub{color:#c4d5e8;margin-top:3px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px 6px;margin-top:auto;padding:4px 0 11px}
+.appicon{border:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;font-size:9px;padding:0;cursor:pointer;line-height:1.15;text-align:center}
+.appicon:active .glyph{transform:scale(.92)}
+.glyph{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;font-size:20px;box-shadow:inset 0 1px 1px #fff8,0 4px 10px #0005;transition:transform .12s}
+.glyph svg{width:24px;height:24px;display:block}
+.g-phone{background:linear-gradient(145deg,#4f8ee8,#17417f)}
+.g-sms{background:linear-gradient(145deg,#50d6a0,#087d70)}
+.g-cam{background:linear-gradient(145deg,#e9a45b,#a64a25)}
+.g-set{background:linear-gradient(145deg,#94a3b8,#334155)}
+.g-img{background:linear-gradient(145deg,#38bdf8,#1d4ed8)}
+.g-snd{background:linear-gradient(145deg,#f472b6,#9d174d)}
+.g-web{background:linear-gradient(145deg,#60a5fa,#1e3a8a)}
+.g-info{background:linear-gradient(145deg,#64748b,#1e293b)}
+.g-wa{background:linear-gradient(145deg,#3ee67c,#128c7e)}
+.g-tg{background:linear-gradient(145deg,#4dc4ff,#1d87c6)}
+.g-studio{background:linear-gradient(145deg,#a855f7,#ec4899)}
+.dock{display:flex;justify-content:space-around;align-items:center;background:#ffffff20;border:1px solid #ffffff22;border-radius:20px;padding:7px 6px;margin-bottom:5px}
+.dock .glyph{width:39px;height:39px}
+.homebar{position:absolute;z-index:11;bottom:6px;left:50%;transform:translateX(-50%);width:102px;height:4px;background:#ffffffd9;border-radius:9px}
+.camera-bump{position:absolute;top:28px;right:24px;width:118px;height:118px;border-radius:28px;background:linear-gradient(145deg,#303b49,#080c12);border:1px solid #8995a455;box-shadow:inset 0 1px 4px #fff3}
+.lens{position:absolute;width:39px;height:39px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8ca8c5 0 5%,#142b46 18%,#02050a 56%,#52647a 68%,#080b10 75%);border:3px solid #8794a2;box-shadow:0 2px 6px #000}
+.lens.one{top:12px;right:12px}.lens.two{top:62px;right:12px}.lens.three{top:12px;right:62px}
+.flash{position:absolute;top:68px;right:68px;width:13px;height:13px;border-radius:50%;background:#e8e4c8;box-shadow:0 0 9px #fff8}
+.rear-logo{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);font-size:20px;letter-spacing:3px;color:#aab8c7;text-shadow:0 2px 5px #000;white-space:nowrap}
+.subpage{display:none;position:absolute;z-index:8;inset:0;background:linear-gradient(160deg,#162943,#08111f 70%);padding:40px 12px 18px;overflow-y:auto;scrollbar-width:thin}
+.subpage.show{display:flex;flex-direction:column}
+.subhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+.subhead b{font-size:14px}
+.subhead button,.action{border:1px solid #ffffff30;color:#fff;background:#ffffff17;border-radius:11px;padding:7px 11px;font:inherit;font-size:11px;cursor:pointer}
+.action:active,.subhead button:active{background:#ffffff2b}
+.action.primary{background:linear-gradient(135deg,#7c3aed,#db2777);border-color:#ffffff44;font-weight:600}
+.action.wa-btn{background:linear-gradient(135deg,#25d366,#128c7e);border-color:#ffffff44;font-weight:600}
+.action.tg-btn{background:linear-gradient(135deg,#2aabee,#1b77b3);border-color:#ffffff44;font-weight:600}
+.panel{padding:11px;border:1px solid #ffffff22;background:#ffffff10;border-radius:14px;margin-bottom:9px;font-size:11.5px;line-height:1.55}
+.field{width:100%;padding:9px 10px;border:1px solid #ffffff25;border-radius:10px;background:#0a1524;color:#fff;font:inherit;font-size:11.5px;margin-top:6px;outline:none}
+.field:focus{border-color:#62d9ff}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.btn-row .action{flex:1;min-width:0;text-align:center;padding:8px 8px;font-size:10.5px}
+.bottom{margin-top:auto;display:flex;justify-content:center;padding-top:10px}
+/* Avatar Studio */
+.studio-stage{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border-radius:16px;background:linear-gradient(160deg,#1e1b4b88,#0f172a99);border:1px solid #ffffff22;margin-bottom:8px}
+.avatar-preview{width:128px;height:128px;border-radius:26px;overflow:hidden;box-shadow:0 8px 20px #0007,inset 0 0 0 1px #ffffff30;background:#1e293b}
+.avatar-preview svg{width:100%;height:100%;display:block}
+.studio-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:8px}
+.studio-tab{border:1px solid #ffffff20;background:#ffffff0d;color:#cfe0f2;border-radius:9px;padding:6px 2px;font:inherit;font-size:10px;cursor:pointer}
+.studio-tab.active{background:linear-gradient(135deg,#7c3aedcc,#ec4899cc);color:#fff;border-color:#ffffff50;font-weight:600}
+.opt-group{margin-bottom:8px}
+.opt-label{font-size:10px;color:#b8c8da;margin-bottom:5px;display:block}
+.chip-grid{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:1px solid #ffffff24;background:#ffffff10;color:#eff7ff;border-radius:9px;padding:5px 8px;font:inherit;font-size:10px;cursor:pointer}
+.chip.active{background:#62d9ff33;border-color:#62d9ff;color:#fff}
+.swatch-row{display:flex;flex-wrap:wrap;gap:6px}
+.swatch{width:24px;height:24px;border-radius:50%;border:2px solid #ffffff30;cursor:pointer;padding:0}
+.swatch.active{border-color:#fff;box-shadow:0 0 0 2px #62d9ff}
+.controls,.real-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;width:100%;max-width:560px}
+.controls button,.real-tools button{background:#10263b;color:#e8f1ff;border:1px solid #3c6585;border-radius:12px;padding:10px 12px;font:inherit;font-size:12px;cursor:pointer}
+.real-tools button:active,.controls button:active{background:#1b4260}
+input[type=file]{display:none}
+.preview{max-width:100%;max-height:180px;border-radius:12px;margin-top:8px;object-fit:contain}
+.device-info{font-size:11px;color:#b8c8da;line-height:1.7;overflow-wrap:anywhere}
+.toast{position:fixed;z-index:40;bottom:calc(25px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#dcecff;color:#102039;padding:10px 14px;border-radius:12px;font-size:12px;opacity:0;transition:.2s;pointer-events:none;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+.camera-modal{display:none;position:fixed;z-index:30;inset:0;background:#03070df2;align-items:center;justify-content:center;flex-direction:column;padding:20px;gap:12px}
+.camera-modal.show{display:flex}
+.camera-modal video{width:min(94vw,560px);max-height:70vh;object-fit:cover;border-radius:18px;background:#111}
+@media(max-height:700px){.stage{min-height:420px}.phone-wrap{height:60vh;min-height:420px}.clock{margin-top:20px;font-size:34px}.widgets{margin:10px 2px 6px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header><h1>REAL PHONE 3D</h1><p>هاتف ثلاثي الأبعاد مع واتساب وتيليجرام وAvatar Studio</p></header>
+<div class="stage" id="stage">
+ <div class="phone-wrap" id="phone">
+  <div class="phone-shell">
+   <div class="face front"><div class="bezel"><div class="screen"><div class="wallpaper"></div><div class="island"></div>
+    <div class="home" id="home">
+     <div class="status"><span id="smallTime">9:41</span><span>5G · Wi‑Fi ▰</span></div>
+     <div class="clock" id="clock">9:41</div>
+     <div class="date" id="dateText"></div>
+     <div class="widgets" id="avatarWidget" title="اضغط لفتح Avatar Studio">
+      <div class="widget-avatar" id="widgetAvatar"></div>
+      <div class="widget-text">
+       <div class="widgetrow"><b id="widgetName">Avatar Studio</b><span>✨</span></div>
+       <div class="widget-sub">اضغط لتخصيص الأفاتار الخاص بك وحفظه كصورة</div>
+      </div>
+     </div>
+     <div class="apps" id="apps"></div>
+     <div class="dock" id="dock"></div>
+    </div>
+    <div class="subpage" id="subpage">
+     <div class="subhead"><b id="pageTitle">التطبيق</b><button id="back">رجوع</button></div>
+     <div id="pageContent"></div>
+     <div class="bottom"><button class="action" id="homeBtn">⌂ الشاشة الرئيسية</button></div>
+    </div>
+    <div class="homebar"></div>
+   </div></div></div>
+   <div class="face rear"><div class="bezel"><div class="screen" style="background:linear-gradient(145deg,#111923,#06090e)">
+    <div class="camera-bump"><i class="lens one"></i><i class="lens two"></i><i class="lens three"></i><i class="flash"></i></div>
+    <div class="rear-logo">REAL PHONE</div>
+    <div style="position:absolute;bottom:28px;left:0;right:0;text-align:center;color:#728196;font-size:10px;letter-spacing:2px">3D EDITION · v0.4</div>
+   </div></div></div>
+  </div>
+ </div>
+</div>
+<div class="controls"><button id="rotate">تدوير</button><button id="flip">الأمام / الخلف</button><button id="reset">إعادة الضبط</button></div>
+<div class="hint">اسحب المجسم بإصبعك · اضغط على واتساب أو تيليجرام أو Avatar Studio · اقلب الهاتف لرؤية الكاميرات</div>
+<div class="real-tools">
+ <button id="pickPhoto">🖼️ معرض الصور</button><input id="photoInput" type="file" accept="image/*">
+ <button id="openCamera">📷 فتح كاميرا الجوال</button><button id="stopCamera" hidden>إيقاف الكاميرا</button>
+ <button id="vibrate">〰️ اختبار الاهتزاز</button><button id="deviceInfo">معلومات الجهاز</button>
+ <input id="captureInput" type="file" accept="image/*" capture="environment">
+ <img id="pickedImage" class="preview" hidden alt="الصورة التي اخترتها">
+ <div id="deviceDetails" class="device-info"></div>
+</div>
+</main>
+<div class="camera-modal" id="cameraModal"><video id="cameraView" autoplay playsinline></video><div><button class="action" id="takePhoto">التقاط صورة</button> <button class="action" id="closeCamera">إغلاق الكاميرا</button></div><canvas id="captureCanvas" hidden></canvas></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id);
+const phone=$('phone'),home=$('home'),sub=$('subpage'),toast=$('toast');
+let rx=-7,ry=0,down=null,cameraStream=null,photoUrl=null;
+function notify(s){toast.textContent=s;toast.classList.add('on');clearTimeout(notify.t);notify.t=setTimeout(()=>toast.classList.remove('on'),2400)}
+function apply(){phone.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`}
+function goHome(){sub.classList.remove('show');home.style.display='flex';renderWidgetAvatar()}
+
+/* ===== SVG Icons ===== */
+const ICONS={
+ wa:`<svg viewBox="0 0 24 24" fill="none"><path fill="#fff" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 22l5.2-1.4A9.8 9.8 0 1 0 12 2.2Zm0 17.8c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4s-.6-1.4-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>`,
+ tg:`<svg viewBox="0 0 24 24" fill="none"><path fill="#fff" d="M21.4 4.3 2.9 11.4c-.8.3-.8 1.5.1 1.7l4.6 1.4 1.8 5.5c.2.7 1.1.9 1.6.3l2.6-2.8 4.6 3.4c.6.4 1.5.1 1.7-.6L22.9 5.8c.2-.9-.6-1.8-1.5-1.5ZM9.5 14l8.8-5.5c.2-.1.3.1.2.3l-7.2 6.5-.3 3.1-1.5-4.4Z"/></svg>`,
+ studio:`<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="4" fill="#fff"/><path fill="#fff" d="M4.5 19.5c0-3.3 3.4-5.5 7.5-5.5s7.5 2.2 7.5 5.5c0 .8-.7 1.5-1.5 1.5H6c-.8 0-1.5-.7-1.5-1.5Z"/><path fill="#fde047" d="M18.5 2.5l.6 1.8 1.9.6-1.9.6-.6 1.8-.6-1.8-1.9-.6 1.9-.6.6-1.8Z"/></svg>`
+};
+
+/* ===== Avatar Studio State ===== */
+const AVATAR_KEY='real_phone_3d_avatar_v1';
+const SKINS=['#fce0d1','#f1c27d','#e0ac69','#c68642','#8d5524','#5c3818'];
+const HAIR_COLORS=['#1a1a1d','#3d2314','#7c4a21','#d4a017','#a62639','#4f46e5','#e2e8f0'];
+const OUTFIT_COLORS=['#2563eb','#10b981','#7c3aed','#e11d48','#0f172a','#f8fafc','#d97706'];
+const BGS=[
+ {id:'nebula',label:'كوني',a:'#4c1d95',b:'#ec4899'},
+ {id:'ocean',label:'محيط',a:'#0f172a',b:'#0284c7'},
+ {id:'mint',label:'نعناع',a:'#064e3b',b:'#34d399'},
+ {id:'sunset',label:'غروب',a:'#9a3412',b:'#f59e0b'},
+ {id:'slate',label:'داكن',a:'#0f172a',b:'#334155'},
+ {id:'sky',label:'سماوي',a:'#1d4ed8',b:'#38bdf8'}
+];
+const HAIRS=[
+ {id:'short',label:'قصير'},
+ {id:'curly',label:'كيرلي'},
+ {id:'long',label:'طويل'},
+ {id:'hijab',label:'حجاب'},
+ {id:'shmagh',label:'غترة'},
+ {id:'none',label:'بدون'}
+];
+const OUTFITS=[
+ {id:'hoodie',label:'هودي'},
+ {id:'thobe',label:'ثوب'},
+ {id:'tshirt',label:'تيشيرت'},
+ {id:'suit',label:'بدلة'}
+];
+const EXPRESSIONS=[
+ {id:'smile',label:'ابتسامة'},
+ {id:'happy',label:'ضحكة'},
+ {id:'cool',label:'هادئ'},
+ {id:'wink',label:'غمزة'}
+];
+const EXTRAS=[
+ {id:'none',label:'بدون'},
+ {id:'glasses',label:'نظارة'},
+ {id:'sun',label:'شمسية'},
+ {id:'phones',label:'سماعة'},
+ {id:'cap',label:'كاب'}
+];
+
+const DEFAULT_AVATAR={
+ name:'أفاتاري',
+ skin:SKINS[2],
+ hair:'short',
+ hairColor:HAIR_COLORS[0],
+ outfit:'hoodie',
+ outfitColor:OUTFIT_COLORS[0],
+ expr:'smile',
+ extra:'none',
+ bg:'nebula'
+};
+
+function loadAvatar(){
+ try{
+  const raw=localStorage.getItem(AVATAR_KEY);
+  return raw?Object.assign({},DEFAULT_AVATAR,JSON.parse(raw)):Object.assign({},DEFAULT_AVATAR);
+ }catch{return Object.assign({},DEFAULT_AVATAR)}
+}
+let avatar=loadAvatar();
+let studioTab='face';
+
+function saveAvatar(){
+ try{localStorage.setItem(AVATAR_KEY,JSON.stringify(avatar))}catch{}
+}
+
+function buildAvatarSVG(a){
+ const bg=BGS.find(x=>x.id===a.bg)||BGS[0];
+ const gid='g_'+Math.random().toString(36).slice(2,7);
+ const sc=a.skin, hc=a.hairColor, oc=a.outfitColor;
+
+ // Hair back layer
+ let hairBack='';
+ if(a.hair==='long'){
+  hairBack=`<path d="M58 96c0-42 18-62 42-62s42 20 42 62v58c-12 8-28 10-42 10s-30-2-42-10V96Z" fill="${hc}"/>`;
+ }else if(a.hair==='hijab'){
+  hairBack=`<path d="M51 96c0-42 22-65 49-65s49 23 49 65c0 30-6 58-16 68H67c-10-10-16-38-16-68Z" fill="${hc}"/>`;
+ }else if(a.hair==='shmagh'){
+  hairBack=`<path d="M50 86c0-38 22-54 50-54s50 16 50 54l12 78c-22 10-44 12-62 12s-40-2-62-12l12-78Z" fill="#f8fafc"/>
+  <path d="M58 68c14-10 70-10 84 0l8 96h-22l-6-70c-12-6-32-6-44 0l-6 70H50l8-96Z" fill="#dc2626" fill-opacity=".22"/>`;
+ }
+
+ // Outfit layer
+ let outfit='';
+ if(a.outfit==='hoodie'){
+  outfit=`<path d="M36 200c4-36 24-56 64-56s60 20 64 56H36Z" fill="${oc}"/>
+  <path d="M74 146c0 16 12 24 26 24s26-8 26-24" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="5"/>
+  <path d="M84 166v24M116 166v24" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>`;
+ }else if(a.outfit==='thobe'){
+  outfit=`<path d="M38 200c4-36 24-56 62-56s58 20 62 56H38Z" fill="${oc}"/>
+  <path d="M88 144h24v34l-12 6-12-6v-34Z" fill="#000" fill-opacity=".08"/>
+  <circle cx="100" cy="154" r="2.2" fill="#000" fill-opacity=".25"/>
+  <circle cx="100" cy="166" r="2.2" fill="#000" fill-opacity=".25"/>`;
+ }else if(a.outfit==='suit'){
+  outfit=`<path d="M34 200c4-36 26-56 66-56s62 20 66 56H34Z" fill="${oc}"/>
+  <path d="M82 144l18 46 18-46h-36Z" fill="#f8fafc"/>
+  <path d="M96 148h8l-1 10 3 22-6 8-6-8 3-22-1-10Z" fill="#e11d48"/>`;
+ }else{
+  outfit=`<path d="M38 200c4-36 24-56 62-56s58 20 62 56H38Z" fill="${oc}"/>
+  <path d="M78 145c6 11 38 11 44 0" fill="${sc}"/>`;
+ }
+
+ // Hair front layer
+ let hairFront='';
+ if(a.hair==='short'){
+  hairFront=`<path d="M62 84c-1-32 15-47 38-47s39 15 38 47c-6-18-17-24-38-24s-32 6-38 24Z" fill="${hc}"/>`;
+ }else if(a.hair==='curly'){
+  hairFront=`<g fill="${hc}">
+   <circle cx="72" cy="56" r="16"/><circle cx="100" cy="48" r="18"/><circle cx="128" cy="56" r="16"/>
+   <circle cx="62" cy="74" r="12"/><circle cx="138" cy="74" r="12"/>
+  </g>`;
+ }else if(a.hair==='long'){
+  hairFront=`<path d="M62 84c2-32 20-45 38-45s36 13 38 45c-12-16-24-22-38-22s-26 6-38 22Z" fill="${hc}"/>`;
+ }else if(a.hair==='hijab'){
+  hairFront=`<path d="M62 94c0-26 16-46 38-46s38 20 38 46c0-4-12-20-38-20s-38 16-38 20Z" fill="${hc}"/>
+  <path d="M63 116c6 22 22 34 37 34s31-12 37-34c2 14-8 38-37 38s-39-24-37-38Z" fill="${hc}"/>`;
+ }else if(a.hair==='shmagh'){
+  hairFront=`<path d="M56 72c12-12 76-12 88 0l2-14c-12-12-80-12-92 0l2 14Z" fill="#111827"/>
+  <path d="M58 64c14-10 70-10 84 0" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>`;
+ }
+
+ // Ears (hide under hijab/long/shmagh)
+ const showEars = !['hijab','long','shmagh'].includes(a.hair);
+ const ears = showEars ? `<circle cx="62" cy="99" r="9" fill="${sc}"/><circle cx="138" cy="99" r="9" fill="${sc}"/>` : '';
+
+ // Eyes & mouth
+ let eyes=`<circle cx="85" cy="95" r="4.6" fill="#111827"/><circle cx="115" cy="95" r="4.6" fill="#111827"/>
+ <circle cx="86.5" cy="93.5" r="1.4" fill="#fff"/><circle cx="116.5" cy="93.5" r="1.4" fill="#fff"/>`;
+ let brows=`<path d="M76 84c4-4 13-4 17 0M107 84c4-4 13-4 17 0" fill="none" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>`;
+ let mouth=`<path d="M87 115c6 8 20 8 26 0" fill="none" stroke="#7c2d12" stroke-width="3.4" stroke-linecap="round"/>`;
+ if(a.expr==='happy'){
+  mouth=`<path d="M84 113c4 13 28 13 32 0H84Z" fill="#7c2d12"/><path d="M89 113h22v4H89z" fill="#fff"/>`;
+ }else if(a.expr==='cool'){
+  mouth=`<path d="M89 116h22" fill="none" stroke="#7c2d12" stroke-width="3.2" stroke-linecap="round"/>`;
+ }else if(a.expr==='wink'){
+  eyes=`<circle cx="85" cy="95" r="4.6" fill="#111827"/><circle cx="86.5" cy="93.5" r="1.4" fill="#fff"/>
+  <path d="M108 95c3-4 10-4 13 0" fill="none" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>`;
+ }
+
+ // Extras
+ let extra='';
+ if(a.extra==='glasses'){
+  extra=`<rect x="72" y="86" width="23" height="17" rx="6" fill="#62d9ff" fill-opacity=".15" stroke="#111827" stroke-width="3"/>
+  <rect x="105" y="86" width="23" height="17" rx="6" fill="#62d9ff" fill-opacity=".15" stroke="#111827" stroke-width="3"/>
+  <path d="M95 94h10" stroke="#111827" stroke-width="3"/>`;
+ }else if(a.extra==='sun'){
+  extra=`<rect x="70" y="86" width="26" height="18" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="104" y="86" width="26" height="18" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="2.5"/>
+  <path d="M96 93h8M74 90l8 1M108 90l8 1" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>`;
+ }else if(a.extra==='phones'){
+  extra=`<path d="M59 95c0-28 18-48 41-48s41 20 41 48" fill="none" stroke="#334155" stroke-width="7" stroke-linecap="round"/>
+  <rect x="52" y="84" width="12" height="28" rx="6" fill="#0f172a" stroke="#62d9ff" stroke-width="2"/>
+  <rect x="136" y="84" width="12" height="28" rx="6" fill="#0f172a" stroke="#62d9ff" stroke-width="2"/>`;
+ }else if(a.extra==='cap'){
+  extra=`<path d="M58 76c2-24 20-38 42-38s40 14 42 38H58Z" fill="${oc}"/>
+  <path d="M54 74h96c4 0 5 6-2 7H62c-7-1-12-7-8-7Z" fill="#0f172a"/>`;
+ }
+
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg.a}"/><stop offset="100%" stop-color="${bg.b}"/></linearGradient></defs>
+  <rect width="200" height="200" fill="url(#${gid})"/>
+  <circle cx="164" cy="36" r="28" fill="#fff" fill-opacity=".08"/>
+  <circle cx="34" cy="172" r="36" fill="#fff" fill-opacity=".06"/>
+  ${hairBack}
+  ${outfit}
+  <rect x="86" y="122" width="28" height="28" rx="10" fill="${sc}"/>
+  ${ears}
+  <ellipse cx="100" cy="96" rx="36" ry="42" fill="${sc}"/>
+  <ellipse cx="77" cy="108" rx="6" ry="3.5" fill="#fb7185" fill-opacity=".28"/>
+  <ellipse cx="123" cy="108" rx="6" ry="3.5" fill="#fb7185" fill-opacity=".28"/>
+  ${brows}
+  ${eyes}
+  <path d="M100 98c-1.5 5-3 7 0 8" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="2" stroke-linecap="round"/>
+  ${mouth}
+  ${hairFront}
+  ${extra}
+ </svg>`;
+}
+
+function renderWidgetAvatar(){
+ const el=$('widgetAvatar'),nm=$('widgetName');
+ if(el)el.innerHTML=buildAvatarSVG(avatar);
+ if(nm)nm.textContent=avatar.name||'Avatar Studio';
+}
+
+function downloadAvatarPNG(){
+ const svgStr=buildAvatarSVG(avatar);
+ const blob=new Blob([svgStr],{type:'image/svg+xml;charset=utf-8'});
+ const url=URL.createObjectURL(blob);
+ const img=new Image();
+ img.onload=()=>{
+  const c=document.createElement('canvas');
+  c.width=512;c.height=512;
+  c.getContext('2d').drawImage(img,0,0,512,512);
+  URL.revokeObjectURL(url);
+  c.toBlob(png=>{
+   if(!png)return notify('تعذر تصدير الصورة');
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(png);
+   a.download=(avatar.name||'avatar').replace(/\s+/g,'-')+'.png';
+   a.click();
+   setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+   notify('تم تنزيل الأفاتار بصيغة PNG');
+  },'image/png');
+ };
+ img.onerror=()=>{URL.revokeObjectURL(url);notify('حدث خطأ أثناء تحويل الصورة')};
+ img.src=url;
+}
+
+function randomizeAvatar(){
+ const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+ avatar.skin=pick(SKINS);
+ avatar.hair=pick(HAIRS).id;
+ avatar.hairColor=pick(HAIR_COLORS);
+ avatar.outfit=pick(OUTFITS).id;
+ avatar.outfitColor=pick(OUTFIT_COLORS);
+ avatar.expr=pick(EXPRESSIONS).id;
+ avatar.extra=pick(EXTRAS).id;
+ avatar.bg=pick(BGS).id;
+ saveAvatar();
+ renderStudio();
+ notify('تم توليد تصميم عشوائي');
+}
+
+function renderStudio(){
+ const wrap=$('pageContent');
+ const tabBtns=[
+  {id:'face',label:'الوجه'},
+  {id:'hair',label:'الشعر'},
+  {id:'outfit',label:'اللبس'},
+  {id:'extra',label:'ستايل'}
+ ].map(t=>`<button class="studio-tab ${studioTab===t.id?'active':''}" data-tab="${t.id}">${t.label}</button>`).join('');
+
+ let body='';
+ if(studioTab==='face'){
+  body=`<div class="opt-group"><span class="opt-label">لون البشرة</span><div class="swatch-row">${SKINS.map(c=>`<button class="swatch ${avatar.skin===c?'active':''}" data-key="skin" data-val="${c}" style="background:${c}"></button>`).join('')}</div></div>
+  <div class="opt-group"><span class="opt-label">التعبير</span><div class="chip-grid">${EXPRESSIONS.map(x=>`<button class="chip ${avatar.expr===x.id?'active':''}" data-key="expr" data-val="${x.id}">${x.label}</button>`).join('')}</div></div>
+  <div class="opt-group"><span class="opt-label">الاسم المعروض</span><input class="field" id="avatarNameInput" maxlength="20" value="${(avatar.name||'').replace(/"/g,'&quot;')}" placeholder="اكتب اسمك أو لقبك"></div>`;
+ }else if(studioTab==='hair'){
+  body=`<div class="opt-group"><span class="opt-label">التسريحة / الغطاء</span><div class="chip-grid">${HAIRS.map(x=>`<button class="chip ${avatar.hair===x.id?'active':''}" data-key="hair" data-val="${x.id}">${x.label}</button>`).join('')}</div></div>
+  <div class="opt-group"><span class="opt-label">لون الشعر / الحجاب</span><div class="swatch-row">${HAIR_COLORS.map(c=>`<button class="swatch ${avatar.hairColor===c?'active':''}" data-key="hairColor" data-val="${c}" style="background:${c}"></button>`).join('')}</div></div>`;
+ }else if(studioTab==='outfit'){
+  body=`<div class="opt-group"><span class="opt-label">نوع الملابس</span><div class="chip-grid">${OUTFITS.map(x=>`<button class="chip ${avatar.outfit===x.id?'active':''}" data-key="outfit" data-val="${x.id}">${x.label}</button>`).join('')}</div></div>
+  <div class="opt-group"><span class="opt-label">لون الملابس</span><div class="swatch-row">${OUTFIT_COLORS.map(c=>`<button class="swatch ${avatar.outfitColor===c?'active':''}" data-key="outfitColor" data-val="${c}" style="background:${c}"></button>`).join('')}</div></div>`;
+ }else{
+  body=`<div class="opt-group"><span class="opt-label">الإكسسوارات</span><div class="chip-grid">${EXTRAS.map(x=>`<button class="chip ${avatar.extra===x.id?'active':''}" data-key="extra" data-val="${x.id}">${x.label}</button>`).join('')}</div></div>
+  <div class="opt-group"><span class="opt-label">الخلفية</span><div class="chip-grid">${BGS.map(x=>`<button class="chip ${avatar.bg===x.id?'active':''}" data-key="bg" data-val="${x.id}">${x.label}</button>`).join('')}</div></div>`;
+ }
+
+ wrap.innerHTML=`
+  <div class="studio-stage">
+   <div class="avatar-preview">${buildAvatarSVG(avatar)}</div>
+   <div style="font-size:11px;font-weight:600;color:#e2e8f0">${(avatar.name||'أفاتاري').replace(/</g,'&lt;')}</div>
+  </div>
+  <div class="studio-tabs">${tabBtns}</div>
+  <div class="panel">${body}</div>
+  <div class="btn-row">
+   <button class="action" id="avRand">🎲 عشوائي</button>
+   <button class="action" id="avSave">💾 حفظ</button>
+   <button class="action primary" id="avDownload">تحميل PNG</button>
+  </div>
+ `;
+
+ wrap.querySelectorAll('.studio-tab').forEach(b=>b.onclick=()=>{studioTab=b.dataset.tab;renderStudio()});
+ wrap.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{avatar[b.dataset.key]=b.dataset.val;saveAvatar();renderStudio();renderWidgetAvatar()});
+ $('avatarNameInput')?.addEventListener('input',e=>{avatar.name=e.target.value;saveAvatar();renderWidgetAvatar()});
+ $('avRand').onclick=randomizeAvatar;
+ $('avSave').onclick=()=>{saveAvatar();renderWidgetAvatar();notify('تم حفظ الأفاتار داخل الهاتف')};
+ $('avDownload').onclick=downloadAvatarPNG;
+}
+
+/* ===== Apps Grid (WhatsApp, Telegram, Avatar Studio side by side) ===== */
+const apps=[
+ {glyph:ICONS.wa,label:'واتساب',cls:'g-wa',svg:true},
+ {glyph:ICONS.tg,label:'تيليجرام',cls:'g-tg',svg:true},
+ {glyph:ICONS.studio,label:'Avatar Studio',cls:'g-studio',svg:true},
+ {glyph:'📷',label:'الكاميرا',cls:'g-cam'},
+ {glyph:'📞',label:'الهاتف',cls:'g-phone'},
+ {glyph:'💬',label:'الرسائل',cls:'g-sms'},
+ {glyph:'🖼️',label:'الصور',cls:'g-img'},
+ {glyph:'⚙️',label:'الإعدادات',cls:'g-set'},
+ {glyph:'🎵',label:'الصوت',cls:'g-snd'},
+ {glyph:'🌐',label:'المتصفح',cls:'g-web'},
+ {glyph:'ℹ️',label:'حول التطبيق',cls:'g-info'}
+];
+
+function openApp(name){
+ $('pageTitle').textContent=name;
+ home.style.display='none';
+ sub.classList.add('show');
+ if(name==='Avatar Studio'){renderStudio();return}
+
+ const views={
+  'واتساب':`<div class="panel">افتح محادثة واتساب مباشرة عبر رابط <b>wa.me</b> الرسمي بعد موافقتك.
+   <input class="field" id="waNum" inputmode="tel" placeholder="9665XXXXXXXX (مع رمز الدولة)">
+   <input class="field" id="waMsg" placeholder="رسالة اختيارية...">
+   <div class="btn-row"><button class="action wa-btn" id="waOpen">فتح واتساب</button></div></div>`,
+  'تيليجرام':`<div class="panel">افتح قناة أو محادثة تيليجرام مباشرة عبر رابط <b>t.me</b> الرسمي.
+   <input class="field" id="tgUser" placeholder="اسم المستخدم بدون @">
+   <div class="btn-row"><button class="action tg-btn" id="tgOpen">فتح تيليجرام</button></div></div>`,
+  'الهاتف':'<div class="panel">الاتصال الهاتفي الحقيقي لا يتم من داخل صفحة الويب. يمكن فتح تطبيق الاتصال عبر رابط tel: بعد ضغطك.</div><button class="action" id="dialDemo">فتح لوحة الاتصال</button>',
+  'الرسائل':'<div class="panel">يمكن تجهيز رسالة وفتح تطبيق الرسائل الافتراضي، ولا يتم إرسال أي شيء دون تدخلك.</div><button class="action" id="smsDemo">إنشاء رسالة</button>',
+  'الكاميرا':'<div class="panel">استخدم زر «فتح كاميرا الجوال» لطلب إذن الكاميرا.</div><button class="action" id="cameraFromApp">فتح الكاميرا</button>',
+  'الإعدادات':'<div class="panel">الربط مع الجهاز يتم وفق أذونات iOS أو Android. لا تستطيع صفحة الويب تغيير إعدادات النظام أو قراءة البيانات الخاصة.</div><div class="panel">الإصدار: v0.4 (يضم Avatar Studio)</div>',
+  'الصور':'<div class="panel">اضغط زر معرض الصور لاختيار صورة من جهازك وعرضها هنا.</div><button class="action" id="photosFromApp">اختيار صورة</button>',
+  'الصوت':'<div class="panel">اختبار الاهتزاز متاح فقط إذا كان المتصفح والجهاز يدعمانه.</div><button class="action" id="vibrateFromApp">اختبار الاهتزاز</button>',
+  'المتصفح':'<div class="panel">اكتب عنوان موقع لفتحه في المتصفح الخارجي.</div><input class="field" id="webAddress" placeholder="https://example.com"><button class="action" id="webGo" style="margin-top:10px">فتح الموقع</button>',
+  'حول التطبيق':'<div class="panel"><b>REAL PHONE 3D — v0.4</b><br>واجهة هاتف ثلاثي الأبعاد تضم واتساب، تيليجرام، وAvatar Studio مدمج مع إمكانية الحفظ والتصدير بصيغة PNG، ومهيأة للتغليف عبر Capacitor.</div>'
+ };
+ $('pageContent').innerHTML=views[name]||'<div class="panel">تطبيق تجريبي</div>';
+
+ $('waOpen')?.addEventListener('click',()=>{
+  const num=($('waNum').value||'').replace(/\D/g,'');
+  const txt=encodeURIComponent($('waMsg').value||'');
+  const url=num?`https://wa.me/${num}${txt?'?text='+txt:''}`:'https://wa.me/';
+  window.open(url,'_blank','noopener');
+ });
+ $('tgOpen')?.addEventListener('click',()=>{
+  const u=($('tgUser').value||'').replace(/^@/,'').trim();
+  const url=u?`https://t.me/${encodeURIComponent(u)}`:'https://t.me/';
+  window.open(url,'_blank','noopener');
+ });
+ $('dialDemo')?.addEventListener('click',()=>location.href='tel:');
+ $('smsDemo')?.addEventListener('click',()=>location.href='sms:');
+ $('cameraFromApp')?.addEventListener('click',startCamera);
+ $('photosFromApp')?.addEventListener('click',()=>$('photoInput').click());
+ $('vibrateFromApp')?.addEventListener('click',vibrate);
+ $('webGo')?.addEventListener('click',()=>{let u=$('webAddress').value.trim();if(!/^https?:\/\//i.test(u))u='https://'+u;if(u!=='https://')window.open(u,'_blank','noopener')});
+}
+
+function drawApps(){
+ const make=a=>{
+  const b=document.createElement('button');
+  b.className='appicon';
+  b.innerHTML=`<span class="glyph ${a.cls}">${a.glyph}</span><span>${a.label}</span>`;
+  b.onclick=()=>openApp(a.label);
+  return b;
+ };
+ apps.forEach(a=>$('apps').append(make(a)));
+ [
+  {glyph:'☎️',label:'الهاتف',cls:'g-phone'},
+  {glyph:ICONS.wa,label:'واتساب',cls:'g-wa'},
+  {glyph:ICONS.tg,label:'تيليجرام',cls:'g-tg'},
+  {glyph:ICONS.studio,label:'Avatar Studio',cls:'g-studio'}
+ ].forEach(a=>$('dock').append(make(a)));
+}
+
+$('avatarWidget').onclick=()=>openApp('Avatar Studio');
+$('back').onclick=goHome;$('homeBtn').onclick=goHome;
+$('stage').addEventListener('pointerdown',e=>{if(e.target.closest('button,input,.widgets,.subpage'))return;down={x:e.clientX,y:e.clientY,rx,ry};$('stage').setPointerCapture(e.pointerId)});
+$('stage').addEventListener('pointermove',e=>{if(!down)return;ry=down.ry+(e.clientX-down.x)*.55;rx=Math.max(-35,Math.min(35,down.rx-(e.clientY-down.y)*.45));apply()});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>$('stage').addEventListener(ev,()=>down=null));
+$('rotate').onclick=()=>{ry+=35;apply()};
+$('flip').onclick=()=>{ry+=180;apply()};
+$('reset').onclick=()=>{rx=-7;ry=0;apply();goHome()};
+function vibrate(){if(navigator.vibrate){navigator.vibrate([100,50,100]);notify('أُرسل طلب الاهتزاز إلى المتصفح')}else notify('هذه الميزة غير مدعومة في هذا المتصفح أو الجهاز')}
+$('vibrate').onclick=vibrate;
+$('deviceInfo').onclick=()=>{$('deviceDetails').textContent=`المتصفح: ${navigator.userAgent} | اللغة: ${navigator.language} | المنصة: ${navigator.platform||'غير متاحة'} | الشاشة: ${screen.width}×${screen.height} | الاتصال الآمن: ${window.isSecureContext?'نعم':'لا'}`};
+$('pickPhoto').onclick=()=>$('photoInput').click();
+$('photoInput').onchange=()=>showPicked($('photoInput').files?.[0]);
+$('captureInput').onchange=()=>showPicked($('captureInput').files?.[0]);
+function showPicked(f){if(!f)return;if(!f.type.startsWith('image/'))return notify('الملف المختار ليس صورة');if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(f);$('pickedImage').src=photoUrl;$('pickedImage').hidden=false;notify('تم اختيار الصورة من جهازك')}
+async function startCamera(){
+ try{
+  if(!navigator.mediaDevices?.getUserMedia){$('captureInput').click();notify('فتح منتقي الكاميرا؛ للحصول على بث مباشر افتح النسخة عبر HTTPS');return}
+  cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+  $('cameraView').srcObject=cameraStream;$('cameraModal').classList.add('show');$('stopCamera').hidden=false;
+ }catch(err){notify(err.name==='NotAllowedError'?'لم تسمح بإذن الكاميرا. فعّل الإذن من إعدادات المتصفح.':'تعذر فتح الكاميرا؛ جرّب منتقي الصور أو تحقق من HTTPS')}
+}
+function stopCamera(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}$('cameraModal').classList.remove('show');$('stopCamera').hidden=true}
+$('openCamera').onclick=startCamera;$('stopCamera').onclick=stopCamera;$('closeCamera').onclick=stopCamera;
+$('takePhoto').onclick=()=>{const v=$('cameraView'),c=$('captureCanvas');if(!v.videoWidth)return notify('انتظر حتى تعمل الكاميرا');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(blob=>{if(!blob)return;showPicked(new File([blob],'real-phone-capture.jpg',{type:'image/jpeg'}));stopCamera()},'image/jpeg',.92)};
+function tickClock(){
+ const d=new Date();
+ $('clock').textContent=$('smallTime').textContent=new Intl.DateTimeFormat('en',{hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
+ $('dateText').textContent=new Intl.DateTimeFormat('ar-SA',{weekday:'long',day:'numeric',month:'long'}).format(d);
+}
+tickClock();
+setInterval(tickClock,30000);
+drawApps();
+renderWidgetAvatar();
+apply();
+window.addEventListener('pagehide',()=>{stopCamera();if(photoUrl)URL.revokeObjectURL(photoUrl)});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
